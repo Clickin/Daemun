@@ -1,6 +1,6 @@
 {
   "name": "daemun",
-  "version": "1.14.5",
+  "version": "1.14.6",
   "private": true,
   "scripts": {
     "dev": "node src/server/dev.ts",
@@ -35,7 +35,7 @@
   "devDependencies": {
     "@cacheable/memory": "^2.2.0",
     "@headlessui/react": "^2.2.10",
-    "@hono/node-server": "^2.1.6",
+    "@hono/node-server": "^2.1.11",
     "@kubernetes/client-node": "^1.4.0",
     "@logtape/file": "^2.4.2",
     "@logtape/logtape": "^2.4.2",
@@ -62,7 +62,7 @@
     "dockerode": "^4.0.10",
     "follow-redirects": "^1.16.0",
     "gamedig": "^5.3.2",
-    "hono": "^4.13.16",
+    "hono": "^5.0.0",
     "i18next": "^26.7.1",
     "ical.js": "^2.2.1",
     "js-yaml": "^5.5.0",

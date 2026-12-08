@@ -14,6 +14,9 @@ allowBuilds:
   ssh2: false
   unrs-resolver: true
 
+minimumReleaseAgeExclude:
+  - hono@5.0.0
+
 onlyBuiltDependencies:
   - "@tailwindcss/oxide"
   - osx-temperature-sensor
