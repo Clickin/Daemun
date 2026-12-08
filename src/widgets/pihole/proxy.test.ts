@@ -168,7 +168,7 @@ describe("widgets/pihole/proxy", () => {
       ]);
 
     const req = { query: { group: "g", service: "svc", index: "0" } };
-    const res = createRes();
+    const res = createMockRes();
 
     await piholeProxyHandler(req, res);
 
@@ -197,7 +197,7 @@ describe("widgets/pihole/proxy", () => {
       .mockResolvedValueOnce([401, "application/json", JSON.stringify({ session: { valid: false } })]);
 
     const req = { query: { group: "g", service: "svc", index: "0" } };
-    const res = createRes();
+    const res = createMockRes();
 
     await piholeProxyHandler(req, res);
 
@@ -216,7 +216,7 @@ describe("widgets/pihole/proxy", () => {
       .mockResolvedValueOnce([401, "application/json", "{}"]);
 
     const req = { query: { group: "g", service: "svc", index: "0" } };
-    const res = createRes();
+    const res = createMockRes();
 
     await piholeProxyHandler(req, res);
 
@@ -230,7 +230,7 @@ describe("widgets/pihole/proxy", () => {
     httpProxy.mockResolvedValueOnce([401, "application/json", "{}"]);
 
     const req = { query: { group: "g", service: "svc", index: "0" } };
-    const res = createRes();
+    const res = createMockRes();
 
     await piholeProxyHandler(req, res);
 

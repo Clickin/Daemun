@@ -275,7 +275,7 @@ describe("widgets/calendar/integrations/ical", () => {
     ["floating time", "2026-10-27T09:00:00", undefined, "2026-10-27T09:00:00.000-07:00"],
     ["all-day date", "2026-07-16", undefined, "2026-07-16T00:00:00.000-07:00"],
   ])("converts %s to the configured timezone", (_name, value, sourceTimezone, expected) => {
-    const date = ICAL.Time.fromString(value);
+    const date = ICAL.Time.fromString(value, undefined);
     expect(toDateTime(date, "America/Los_Angeles", sourceTimezone).toISO()).toBe(expected);
   });
 
