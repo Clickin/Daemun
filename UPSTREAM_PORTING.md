@@ -22,6 +22,8 @@ The upstream baseline remains pinned until the corresponding Hono and static-ren
   fix, and locale updates. NetBird's Vite loader and `Token` authorization are
   ported into Daemun-owned adapters; later syncs retain those local adapters.
 
+- December widget sync: merge `ba7db55c` (`main`, v2.9.1) with its original ancestry. Includes Arcane v3, BookOrbit API keys, Beszel and Pi-hole session renewal, Glances chart bounds, iCal recurrence/timezone fixes, QNAP volume matching, qBittorrent counts, widget docs and translations. Retain Daemun’s typed Docker adapter and D3 charts instead of parallel SWR/Recharts implementations. Non-widget server and deployment changes are outside this sync; the supported baseline is unchanged.
+
 ## Ongoing Sync
 
 - Keep `origin` for Daemun and `upstream` for `gethomepage/homepage`; sync from

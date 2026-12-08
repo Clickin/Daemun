@@ -4,6 +4,7 @@ import { area, curveMonotoneX } from "d3-shape";
 import { PureComponent } from "react";
 import type { PointerEvent } from "react";
 
+import { chartDomain } from "./chart-domain";
 import CustomTooltip from "./custom_tooltip";
 
 interface ChartProps {
@@ -11,6 +12,8 @@ interface ChartProps {
   formatter: (value: unknown) => string;
   label: string[];
   max?: unknown;
+  chartMin?: unknown;
+  chartMax?: unknown;
 }
 
 interface ChartState {
@@ -46,9 +49,11 @@ function buildPoints(dataPoints: Record<string, unknown>[]) {
   }));
 }
 
-function buildAreaPath(points: Point[]) {
+function buildAreaPath(points: Point[], chartMin?: unknown, chartMax?: unknown) {
   const yMax = Math.max(d3Max(points, (point) => point.value) ?? 0, 1);
-  const y = scaleLinear().domain([0, yMax]).range([100, 0]);
+  const y = scaleLinear()
+    .domain(chartDomain([0, yMax], chartMin, chartMax))
+    .range([100, 0]);
 
   return (
     area<Point>()
@@ -86,7 +91,7 @@ class Chart extends PureComponent<ChartProps, ChartState> {
   render() {
     const { dataPoints, formatter, label } = this.props;
     const points = buildPoints(dataPoints);
-    const path = buildAreaPath(points);
+    const path = buildAreaPath(points, this.props.chartMin, this.props.chartMax);
     const activePoint = this.state.activeIndex !== null ? points[this.state.activeIndex] : undefined;
 
     return (

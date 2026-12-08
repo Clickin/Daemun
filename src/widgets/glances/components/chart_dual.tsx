@@ -13,6 +13,7 @@ import type { SeriesPoint } from "d3-shape";
 import { PureComponent } from "react";
 import type { PointerEvent } from "react";
 
+import { chartDomain } from "./chart-domain";
 import CustomTooltip from "./custom_tooltip";
 
 interface ChartDualProps {
@@ -20,6 +21,8 @@ interface ChartDualProps {
   formatter: (value: unknown) => string;
   label: string[];
   max?: unknown;
+  chartMin?: unknown;
+  chartMax?: unknown;
   stack?: string[];
   stackOffset?: "expand" | "none" | "silhouette" | "wiggle";
 }
@@ -66,7 +69,7 @@ function isStacked(stack?: string[]) {
   return (stack?.[0] ?? "1") === (stack?.[1] ?? "1");
 }
 
-function buildIndependentPaths(dataPoints: Record<string, unknown>[]) {
+function buildIndependentPaths(dataPoints: Record<string, unknown>[], chartMin?: unknown, chartMax?: unknown) {
   const x = xScaleFor(dataPoints.length);
   const series = keys.map((key) =>
     dataPoints.map((point, index) => ({
@@ -76,7 +79,9 @@ function buildIndependentPaths(dataPoints: Record<string, unknown>[]) {
     })),
   );
   const yMax = Math.max(d3Max(series.flat(), (point) => point.value) ?? 0, 1);
-  const y = scaleLinear().domain([0, yMax]).range([100, 0]);
+  const y = scaleLinear()
+    .domain(chartDomain([0, yMax], chartMin, chartMax))
+    .range([100, 0]);
   const makeArea = area<IndependentPoint>()
     .x((point) => point.x)
     .y0(y(0))
@@ -86,7 +91,12 @@ function buildIndependentPaths(dataPoints: Record<string, unknown>[]) {
   return series.map((points) => makeArea(points) ?? "");
 }
 
-function buildStackedPaths(dataPoints: Record<string, unknown>[], stackOffset: ChartDualProps["stackOffset"]) {
+function buildStackedPaths(
+  dataPoints: Record<string, unknown>[],
+  stackOffset: ChartDualProps["stackOffset"],
+  chartMin?: unknown,
+  chartMax?: unknown,
+) {
   const x = xScaleFor(dataPoints.length);
   const layers = d3Stack<Record<string, unknown>>()
     .keys([...keys])
@@ -94,7 +104,7 @@ function buildStackedPaths(dataPoints: Record<string, unknown>[], stackOffset: C
     .offset(stackOffsets[stackOffset ?? "none"])(dataPoints);
   const yDomain = extent(layers.flatMap((layer) => layer.flatMap((point) => [point[0], point[1]])));
   const y = scaleLinear()
-    .domain([Math.min(yDomain[0] ?? 0, 0), Math.max(yDomain[1] ?? 0, 1)])
+    .domain(chartDomain([Math.min(yDomain[0] ?? 0, 0), Math.max(yDomain[1] ?? 0, 1)], chartMin, chartMax))
     .range([100, 0]);
   const makeArea = area<SeriesPoint<Record<string, unknown>>>()
     .x((_point, index) => x(index))
@@ -137,7 +147,9 @@ class ChartDual extends PureComponent<ChartDualProps, ChartDualState> {
   render() {
     const { dataPoints, formatter, stack, label, stackOffset } = this.props;
     const stacked = isStacked(stack);
-    const paths = stacked ? buildStackedPaths(dataPoints, stackOffset) : buildIndependentPaths(dataPoints);
+    const paths = stacked
+      ? buildStackedPaths(dataPoints, stackOffset, this.props.chartMin, this.props.chartMax)
+      : buildIndependentPaths(dataPoints, this.props.chartMin, this.props.chartMax);
     const points = buildPoints(dataPoints);
     const activePoint = this.state.activeIndex !== null ? points[this.state.activeIndex] : undefined;
 
