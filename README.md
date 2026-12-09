@@ -31,8 +31,8 @@ runtime and project identity now belong to Daemun.
   listen on port `80`.
 - Docker images are built around the generated `dist` output plus only the
   native runtime dependencies that cannot be bundled.
-- Both Docker variants pin Node.js `26.12.1-alpine3.23`, including the
-  [CVE-2026-111497 security fix](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases).
+- Both variants use the official `node:26.15.0-alpine3.24` image. For nginx,
+  use `latest-nginx` instead of the retired `latest-nginx-caged` tag.
 - App bundles build on the builder's native platform to avoid QEMU Node.js
   crashes during dependency installation. Native runtime dependencies and final
   images still build separately for each target architecture.
@@ -90,8 +90,8 @@ slot.
 - If a Daemun change is a true compatibility-breaking change, use a major/minor
   bump following normal semver.
 
-Under this policy, this build is `v1.14.7` (upstream-family `1.14`, Daemun patch
-`7`).
+Under this policy, this build is `v1.14.8` (upstream-family `1.14`, Daemun patch
+`8`).
 
 This keeps Daemun readable against upstream history while still giving us a
 predictable release space for fork differences.

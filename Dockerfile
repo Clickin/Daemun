@@ -1,7 +1,7 @@
 # =========================
 # Builder Stage
 # =========================
-ARG NODE_IMAGE=node:26.12.1-alpine3.23
+ARG NODE_IMAGE=node:26.15.0-alpine3.24
 FROM --platform=$BUILDPLATFORM ${NODE_IMAGE} AS builder
 WORKDIR /app
 
